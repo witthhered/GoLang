@@ -57,14 +57,27 @@ func (t Triangle) Area() float64 {
 	return math.Sqrt(p * (p - t.SideA) * (p - t.SideB) * (p - t.SideC))
 }
 
-func shapes() {
+func Runshapes() {
 	rectangle := Rectangle{Width: 20, Height: 19}
 	circle := Circle{Radius: 5}
 	square := Square{Side: 12}
 	triangle := Triangle{SideA: 12, SideB: 15, SideC: 17}
 	var shapes []Shape
 	shapes = append(shapes, rectangle, circle, square, triangle)
+
 	for _, shape := range shapes {
-		fmt.Println(shape.Area(), shape.Perimeter())
+
+		var kind string
+		switch shape.(type) {
+		case Rectangle:
+			kind = "Rectangle"
+		case Circle:
+			kind = "Circle"
+		case Square:
+			kind = "Square"
+		case Triangle:
+			kind = "Triangle"
+		}
+		fmt.Println(kind, shape.Area(), shape.Perimeter())
 	}
 }

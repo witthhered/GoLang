@@ -21,7 +21,7 @@ func NewLib() *Lib {
 	return &Lib{make(map[string]Book)}
 }
 
-func lib() {
+func Runlib() {
 	runing := true
 	lib := NewLib()
 	fmt.Println("go")

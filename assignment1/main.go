@@ -1,10 +1,7 @@
 package main
 
-import (
-	//"github.com/witthhered/GoLang/library"
-	"github.com/witthhered/GoLang/shapes"
-)
+import "github.com/witthhered/GoLang/shapes"
 
 func main() {
-	shapes.shapes()
+	shapes.Runshapes()
 }
