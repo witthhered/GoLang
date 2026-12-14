@@ -2,6 +2,7 @@ package library
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 )
@@ -20,79 +21,108 @@ type Lib struct {
 func NewLib() *Lib {
 	return &Lib{make(map[string]Book)}
 }
+func (l *Lib) AddBook(b Book) error {
+	_, ok := l.books[b.ID]
+	if ok {
+		return errors.New("ID occupied")
+	}
+	l.books[b.ID] = b
+	return nil
+}
 
+func (l *Lib) BorrowBook(id string) error {
+	book, ok := l.books[id]
+	if !ok {
+		return errors.New("Wrong ID")
+	}
+	if book.IsBorrowed {
+		return errors.New("Book not here")
+	}
+	book.IsBorrowed = true
+	l.books[id] = book
+	return nil
+}
+
+func (l *Lib) ReturnBook(id string) error {
+	book, ok := l.books[id]
+	if !ok {
+		return errors.New("Wrong ID")
+	}
+	if !book.IsBorrowed {
+		return errors.New("Book is in library")
+	}
+	book.IsBorrowed = false
+	l.books[id] = book
+	return nil
+}
+
+func (l *Lib) ListAvailableBooks() []Book {
+	var available []Book
+	for _, book := range l.books {
+		if !book.IsBorrowed {
+			available = append(available, book)
+		}
+	}
+	return available
+}
 func Runlib() {
 	runing := true
 	lib := NewLib()
-	fmt.Println("go")
 	reader := bufio.NewScanner(os.Stdin)
 	fmt.Println("Library")
-	lib.books["1"] = Book{ID: "1", Title: "1", Author: "1"}
+	lib.AddBook(Book{ID: "1", Title: "1", Author: "1"})
 	for runing {
 		fmt.Println("1. Add 2. Borrow 3. Return 4. List available 0. Back")
 		reader.Scan()
 		read := reader.Text()
 		switch read {
 		case "1":
-			println("Adding book")
-			print("ID: ")
+			fmt.Println("Adding book")
+			fmt.Print("ID: ")
 			reader.Scan()
 			ID := reader.Text()
-			_, ok := lib.books[ID]
-			if ok {
-				println("ID occupied")
-				break
-			}
-			print("Title: ")
+			fmt.Print("Title: ")
 			reader.Scan()
 			Title := reader.Text()
-			print("Author: ")
+			fmt.Print("Author: ")
 			reader.Scan()
 			Author := reader.Text()
-			lib.books[ID] = Book{ID: ID, Title: Title, Author: Author, IsBorrowed: false}
-			print("Book added")
-		case "2":
-			println("Borrowing book")
-			print("ID: ")
-			reader.Scan()
-			ID := reader.Text()
-			book, ok := lib.books[ID]
-			if ok {
-				if lib.books[ID].IsBorrowed {
-					println("Book already borrowed")
-				} else {
-					book.IsBorrowed = true
-					lib.books[ID] = book
-					println("Book borrowed")
-				}
+			err := lib.AddBook(Book{ID: ID, Title: Title, Author: Author})
+			if err != nil {
+				fmt.Println(err)
 			} else {
-				println("No such ID")
+				fmt.Println("Book added")
+			}
+		case "2":
+			fmt.Println("Borrowing book")
+			fmt.Print("ID: ")
+			reader.Scan()
+			err := lib.BorrowBook(reader.Text())
+			if err != nil {
+				fmt.Println(err)
+			} else {
+				fmt.Println("Book borrowed")
 			}
 		case "3":
-			println("Returning book")
-			print("ID: ")
+			fmt.Println("Returning book")
+			fmt.Print("ID: ")
 			reader.Scan()
-			ID := reader.Text()
-			book, ok := lib.books[ID]
-			if ok {
-				if !lib.books[ID].IsBorrowed {
-					println("Book is not borrowed")
-				} else {
-					book.IsBorrowed = false
-					lib.books[ID] = book
-					println("Book returned")
-				}
+			err := lib.ReturnBook(reader.Text())
+			if err != nil {
+				fmt.Println(err)
 			} else {
-				print("No such ID")
+				fmt.Println("Book returned")
 			}
 		case "4":
-			println("Listing")
-			for ID, book := range lib.books {
-				println(ID, book.Title, book.Author, book.IsBorrowed)
+			fmt.Println("Listing")
+			for _, book := range lib.ListAvailableBooks() {
+				fmt.Println(book.ID, book.Title, book.Author)
 			}
 		case "0":
 			runing = false
-			break
+		default:
+			fmt.Println("wrong")
 		}
+
 	}
 }
