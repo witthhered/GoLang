@@ -2,6 +2,7 @@ package company
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -14,7 +15,7 @@ type Company struct {
 	employees map[uint64]Employee
 }
 
-func newCompany() *Company {
+func NewCompany() *Company {
 	return &Company{make(map[uint64]Employee)}
 }
 
@@ -39,12 +40,23 @@ func (f PartTimeEmployee) GetDetails() string {
 	return fmt.Sprint(f.Name, f.HourlyRate, f.HoursWorked)
 }
 
-func (c *Company) AddEmployee(id uint64, e Employee) {
+func (c *Company) AddEmployee(id uint64, e Employee) error {
+	_, ok := c.employees[id]
+	if ok {
+		return errors.New("id exists")
+	}
 	c.employees[id] = e
+	return nil
+}
+
+func (c *Company) ListEmployees() {
+	for _, e := range c.employees {
+		fmt.Println(e.GetDetails())
+	}
 }
 
 func Runcompany() {
-	comp := newCompany()
+	comp := NewCompany()
 	scanner := bufio.NewScanner(os.Stdin)
 	runing := true
 	for runing {
@@ -58,7 +70,8 @@ func Runcompany() {
 		_, ok := comp.employees[id]
 		if ok {
 			fmt.Println("id exists")
-			//break
+			runing = false
+			break
 		}
 		fmt.Print("Name: ")
 		scanner.Scan()
@@ -97,8 +110,6 @@ func Runcompany() {
 			return
 		}
 
-		for _, e := range comp.employees {
-			fmt.Println(e.GetDetails())
-		}
+		comp.ListEmployees()
 	}
 }

@@ -14,14 +14,14 @@ type Book struct {
 	IsBorrowed bool
 }
 
-type Lib struct {
+type Library struct {
 	books map[string]Book
 }
 
-func NewLib() *Lib {
-	return &Lib{make(map[string]Book)}
+func NewLibrary() *Library {
+	return &Library{make(map[string]Book)}
 }
-func (l *Lib) AddBook(b Book) error {
+func (l *Library) AddBook(b Book) error {
 	_, ok := l.books[b.ID]
 	if ok {
 		return errors.New("ID occupied")
@@ -30,7 +30,7 @@ func (l *Lib) AddBook(b Book) error {
 	return nil
 }
 
-func (l *Lib) BorrowBook(id string) error {
+func (l *Library) BorrowBook(id string) error {
 	book, ok := l.books[id]
 	if !ok {
 		return errors.New("Wrong ID")
@@ -43,7 +43,7 @@ func (l *Lib) BorrowBook(id string) error {
 	return nil
 }
 
-func (l *Lib) ReturnBook(id string) error {
+func (l *Library) ReturnBook(id string) error {
 	book, ok := l.books[id]
 	if !ok {
 		return errors.New("Wrong ID")
@@ -56,7 +56,7 @@ func (l *Lib) ReturnBook(id string) error {
 	return nil
 }
 
-func (l *Lib) ListAvailableBooks() []Book {
+func (l *Library) ListAvailableBooks() []Book {
 	var available []Book
 	for _, book := range l.books {
 		if !book.IsBorrowed {
@@ -67,7 +67,7 @@ func (l *Lib) ListAvailableBooks() []Book {
 }
 func Runlib() {
 	runing := true
-	lib := NewLib()
+	lib := NewLibrary()
 	reader := bufio.NewScanner(os.Stdin)
 	fmt.Println("Library")
 	lib.AddBook(Book{ID: "1", Title: "1", Author: "1"})
