@@ -61,7 +61,7 @@ func Runshapes() {
 	rectangle := Rectangle{Width: 20, Height: 19}
 	circle := Circle{Radius: 5}
 	square := Square{Side: 12}
-	triangle := Triangle{SideA: 12, SideB: 15, SideC: 17}
+	triangle := Triangle{SideA: 3, SideB: 4, SideC: 5}
 	var shapes []Shape
 	shapes = append(shapes, rectangle, circle, square, triangle)
 
@@ -78,6 +78,6 @@ func Runshapes() {
 		case Triangle:
 			kind = "Triangle"
 		}
-		fmt.Println(kind, shape.Area(), shape.Perimeter())
+		fmt.Printf("%s %.2f %.2f\n", kind, shape.Area(), shape.Perimeter())
 	}
 }

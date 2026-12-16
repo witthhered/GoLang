@@ -60,6 +60,7 @@ func Runcompany() {
 	scanner := bufio.NewScanner(os.Stdin)
 	runing := true
 	for runing {
+
 		fmt.Println("1. full 2. part 3. exit")
 		scanner.Scan()
 		kind := scanner.Text()
