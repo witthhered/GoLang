@@ -1,8 +1,9 @@
 package main
 
-import "github.com/witthhered/GoLang/library"
+import "github.com/witthhered/GoLang/bank"
 
 func main() {
 	//company.Runcompany()
-	library.Runlib()
+	//library.Runlib()
+	bank.Runbank()
 }
