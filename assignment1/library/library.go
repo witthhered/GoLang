@@ -116,7 +116,7 @@ func Runlib() {
 		case "4":
 			fmt.Println("Listing")
 			for _, book := range lib.ListAvailableBooks() {
-				fmt.Println(book.ID, book.Title, book.Author)
+				fmt.Printf("ID: %s Title: %s Author: %s\n", book.ID, book.Title, book.Author)
 			}
 		case "0":
 			runing = false
